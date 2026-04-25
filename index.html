@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Тренинг | Спокойная сила «Нет»</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #ecf2f9;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Roboto', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 24px;
+        }
+
+        /* Карточка тренинга — мягкий, современный блок */
+        .training-card {
+            max-width: 980px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 40px;
+            box-shadow: 0 28px 52px -20px rgba(20, 40, 60, 0.28);
+            padding: 48px 56px;
+            transition: all 0.2s;
+            border: 1px solid rgba(90, 110, 140, 0.12);
+        }
+
+        @media (max-width: 700px) {
+            .training-card {
+                padding: 32px 28px;
+                border-radius: 32px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .training-card {
+                padding: 24px 20px;
+                border-radius: 28px;
+            }
+        }
+
+        /* Шапка документа */
+        .doc-header {
+            text-align: left;
+            border-bottom: 3px solid #4f7b9e;
+            padding-bottom: 22px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: flex-end;
+            gap: 16px;
+        }
+
+        .title-group h1 {
+            font-size: 2.3rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #2c5a7a, #548faf);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 8px;
+            line-height: 1.2;
+        }
+
+        .title-group .sub {
+            font-size: 0.85rem;
+            color: #6f8ea8;
+            font-weight: 500;
+        }
+
+        .badge-format {
+            background: #e1eff9;
+            color: #2f6d97;
+            padding: 8px 22px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Инфо панель (длительность, формат, аудитория) */
+        .info-panel {
+            background: #f4faff;
+            border-radius: 32px;
+            padding: 24px 30px;
+            margin: 24px 0 28px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 24px;
+            border: 1px solid #cfe1ef;
+        }
+
+        .info-chip {
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .info-chip .label {
+            text-transform: uppercase;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #4f7da0;
+            letter-spacing: 0.8px;
+            margin-bottom: 8px;
+        }
+
+        .info-chip .value {
+            font-weight: 700;
+            font-size: 1.35rem;
+            color: #1e4b63;
+            line-height: 1.3;
+        }
+
+        .info-chip .value small {
+            font-weight: 400;
+            font-size: 0.85rem;
+            color: #6182a0;
+        }
+
+        /* Цели тренинга (блок с цитатой) */
+        .goal-box {
+            background: #f5faff;
+            border-left: 8px solid #548faf;
+            padding: 26px 32px;
+            border-radius: 24px;
+            margin: 20px 0 28px;
+        }
+
+        .goal-box p {
+            font-size: 1.05rem;
+            line-height: 1.45;
+            color: #1b3d53;
+            margin-bottom: 14px;
+            font-weight: 700;
+        }
+
+        .goal-box ul {
+            margin-left: 1.4rem;
+            margin-top: 0.6rem;
+            list-style-type: none;
+        }
+
+        .goal-box li {
+            margin-bottom: 12px;
+            padding-left: 1.8rem;
+            position: relative;
+            font-weight: 460;
+            color: #2a577a;
+        }
+
+        .goal-box li::before {
+            content: "🔹";
+            position: absolute;
+            left: -4px;
+            top: -1px;
+            font-size: 1.1rem;
+        }
+
+        /* Компетенции */
+        .competence-wrap {
+            background: white;
+            border-radius: 60px;
+            border: 1px solid #cfe2ef;
+            padding: 14px 28px;
+            margin: 20px 0 28px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 14px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
+
+        .competence-label {
+            font-weight: 800;
+            color: #2f6d97;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            background: #e2edf7;
+            padding: 5px 16px;
+            border-radius: 40px;
+        }
+
+        .competence-text {
+            font-weight: 500;
+            color: #1a5577;
+            font-size: 1rem;
+        }
+
+        /* Программа тренинга (три блока стильно) */
+        .program-section {
+            margin: 35px 0 20px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #3f6a8a;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-left: 5px solid #3f6a8a;
+            padding-left: 22px;
+        }
+
+        .program-list {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            list-style: none;
+        }
+
+        .program-list li {
+            background: #fefefe;
+            padding: 16px 20px 16px 64px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #1c4d6b;
+            position: relative;
+            transition: 0.1s;
+            border: 1px solid #e2f0f8;
+        }
+
+        .program-list li::before {
+            content: "🧘";
+            position: absolute;
+            left: 24px;
+            top: 14px;
+            font-size: 1.5rem;
+        }
+
+        /* Ожидаемый результат */
+        .result-block {
+            background: #f0f7fd;
+            border-radius: 28px;
+            padding: 24px 32px;
+            margin: 32px 0 24px;
+            border-right: 5px solid #5f94b5;
+        }
+
+        .result-title {
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: #366e94;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .result-text {
+            font-size: 1.02rem;
+            line-height: 1.5;
+            color: #1b5a7c;
+        }
+
+        /* Зона скачивания + красное уведомление */
+        .download-area {
+            margin-top: 52px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 14px;
+        }
+
+        .pdf-warning {
+            background: #fef5f2;
+            border: 1px solid #e2b69e;
+            color: #bb6a44;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 12px 28px;
+            border-radius: 80px;
+            text-align: center;
+            backdrop-filter: blur(2px);
+            box-shadow: 0 2px 8px rgba(140, 70, 30, 0.06);
+        }
+
+        .btn-pdf {
+            background: #2a6b8f;
+            border: none;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            padding: 14px 42px;
+            border-radius: 60px;
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 10px 20px -8px #1c4e6e;
+            border: 1px solid #3882aa;
+        }
+
+        .btn-pdf:hover {
+            background: #1f597b;
+            transform: scale(1.02);
+            box-shadow: 0 14px 26px -10px #1b4d6b;
+        }
+
+        .btn-pdf svg {
+            width: 22px;
+            fill: white;
+        }
+
+        .footer-note {
+            margin-top: 30px;
+            font-size: 0.75rem;
+            color: #8dafc7;
+            text-align: right;
+            border-top: 1px dashed #caddf0;
+            padding-top: 20px;
+        }
+
+        /* Стили для печати / PDF (А4 портрет) */
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+                margin: 0;
+            }
+            .training-card {
+                max-width: 100%;
+                padding: 0.5cm;
+                box-shadow: none;
+                border-radius: 0;
+                border: none;
+                margin: 0;
+            }
+            .download-area, .btn-pdf, .pdf-warning, .footer-note {
+                display: none !important;
+            }
+            .badge-format {
+                background: #e0e0e0 !important;
+                color: black !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .info-panel {
+                background: #f5f5f5 !important;
+                border: 1px solid #aaa;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .goal-box {
+                background: #f5faff !important;
+                border-left: 3px solid #000;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .competence-wrap {
+                border: 1px solid #aaa;
+                background: #fafcfd;
+            }
+            .program-list li {
+                background: white;
+                border: 1px solid #ccc;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .result-block {
+                border-right: 2px solid #5f94b5;
+                background: #fbfbfb;
+            }
+            h1, .title-group h1 {
+                background: none;
+                color: #1f3d52 !important;
+                -webkit-background-clip: unset;
+                background-clip: unset;
+            }
+            .section-title {
+                color: #3f6a8a;
+            }
+            .program-list li, .goal-box, .result-block {
+                page-break-inside: avoid;
+            }
+            body, .training-card, p, li, .value {
+                font-size: 11pt;
+            }
+            h1 {
+                font-size: 24pt;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="training-card" id="trainingContent">
+    <!-- Шапка -->
+    <div class="doc-header">
+        <div class="title-group">
+            <h1>Спокойная сила «Нет»</h1>
+            <div class="sub">программа тренинга · уверенные границы</div>
+        </div>
+        <div class="badge-format">
+            🕊️ онлайн-формат
+        </div>
+    </div>
+
+    <!-- Информационная панель -->
+    <div class="info-panel">
+        <div class="info-chip">
+            <div class="label">⏱ Продолжительность</div>
+            <div class="value">3,5 часа</div>
+        </div>
+        <div class="info-chip">
+            <div class="label">🎯 Формат</div>
+            <div class="value">онлайн</div>
+        </div>
+        <div class="info-chip">
+            <div class="label">👥 Аудитория</div>
+            <div class="value">все сотрудники компании</div>
+        </div>
+    </div>
+
+    <!-- Цели тренинга -->
+    <div class="goal-box">
+        <p>🎯 Цели тренинга:</p>
+        <ul>
+            <li>Сформировать у участников более спокойный и уверенный подход к ситуациям, где необходимо отказать, обозначить границы или переопределить запрос собеседника.</li>
+            <li>Познакомить с приемами, которые помогают сохранять контакт, уважение и ясность в общении даже в напряженных ситуациях.</li>
+        </ul>
+    </div>
+
+    <!-- Компетенции -->
+    <div class="competence-wrap">
+        <span class="competence-label">🧩 Развиваемые компетенции</span>
+        <span class="competence-text">Коммуникация, управление границами, уверенное поведение, конструктивное взаимодействие</span>
+    </div>
+
+    <!-- Программа тренинга (три ключевых раздела) -->
+    <div class="program-section">
+        <div class="section-title">📘 Программа тренинга</div>
+        <ul class="program-list">
+            <li>Работа с картиной мира собеседника</li>
+            <li>Работа с собеседником по приоритизации запроса</li>
+            <li>Работа в ситуациях необходимости отказа</li>
+        </ul>
+    </div>
+
+    <!-- Ожидаемый результат -->
+    <div class="result-block">
+        <div class="result-title">✨ Ожидаемый результат</div>
+        <div class="result-text">
+            Участники лучше понимают, как отказывать спокойно и уважительно, умеют учитывать позицию собеседника, прояснять приоритеты запроса и сохранять конструктивный контакт в ситуациях отказа.
+        </div>
+    </div>
+
+    <!-- Зона кнопки + красное предупреждение -->
+    <div class="download-area">
+        <div class="pdf-warning">
+            ⚠️ При нажатии «Скачать PDF» откроется диалог печати — выберите «Сохранить как PDF» (формат А4, портретная ориентация)
+        </div>
+        <button class="btn-pdf" id="downloadPdfBtn">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22">
+                <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/>
+            </svg>
+            Скачать PDF
+        </button>
+    </div>
+    <div class="footer-note">
+        * тренинг основан на техниках ассертивной коммуникации и уважительного отказа
+    </div>
+</div>
+
+<script>
+    (function() {
+        const pdfButton = document.getElementById('downloadPdfBtn');
+        if (pdfButton) {
+            pdfButton.addEventListener('click', () => {
+                const originalTitle = document.title;
+                document.title = "Calm_power_of_NO_trening";
+                window.print();
+                setTimeout(() => {
+                    document.title = originalTitle;
+                }, 300);
+            });
+        }
+    })();
+</script>
+</body>
+</html>
